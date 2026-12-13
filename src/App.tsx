@@ -27,6 +27,7 @@ import {
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip as ChartTooltip } from 'recharts'
 import { fetchEvaluations, fetchGaps, fetchPolicies, getAdminToken, login, setAdminToken } from './api'
 import type { Policy, PolicyEvaluation, PolicyGap } from './types'
+import voyagermindsLogo from './assets/voyagerminds-logo.png'
 
 type LoadState<T> = {
   data: T
@@ -70,8 +71,7 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
   return (
     <main className="login-shell">
       <section className="login-card" aria-labelledby="login-title">
-        <div className="brand-mark" aria-hidden="true"><ShieldCheck size={28} /></div>
-        <p className="eyebrow">VoyagerMinds</p>
+        <img className="login-logo" src={voyagermindsLogo} alt="VoyagerMinds — Securing What's Next" />
         <h1 id="login-title">Platform Administration</h1>
         <p className="login-copy">Sign in with the platform administrator credential configured for the Gateway.</p>
         <form onSubmit={submit}>
@@ -216,11 +216,7 @@ export default function App() {
     <div className="app-shell">
       <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`}>
         <div className="brand">
-          <div className="brand-mark"><ShieldCheck size={21} /></div>
-          <div>
-            <strong>VOYAGERMinds</strong>
-            <span>SECURING WHAT'S NEXT</span>
-          </div>
+          <img className="sidebar-logo" src={voyagermindsLogo} alt="VoyagerMinds — Securing What's Next" />
         </div>
         <nav aria-label="Platform administration">
           {navItems.map((item) => {
