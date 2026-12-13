@@ -31,9 +31,9 @@ describe('Platform Overview', () => {
     expect(screen.getAllByText(/Unavailable — endpoint not implemented/).length).toBeGreaterThan(0)
   })
 
-  it('renders the login screen when no administrator credential is present', () => {
+  it('opens the overview without a login screen', () => {
     sessionStorage.clear()
     render(<App />)
-    expect(screen.getByRole('heading', { name: 'Platform Administration' })).toBeInTheDocument()
+    expect(screen.getAllByText('Platform Overview').length).toBeGreaterThan(0)
   })
 })

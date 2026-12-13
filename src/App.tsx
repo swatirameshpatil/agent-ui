@@ -151,7 +151,7 @@ function withinRange(timestamp: string, range: TimeRange) {
 }
 
 export default function App() {
-  const [authenticated, setAuthenticated] = useState(Boolean(getAdminToken()))
+  const [authenticated, setAuthenticated] = useState(true)
   const [mobileNav, setMobileNav] = useState(false)
   const [range, setRange] = useState<TimeRange>('7d')
   const [policies, setPolicies] = useState<LoadState<Policy[]>>({ data: [], loading: true, error: null })
@@ -249,7 +249,7 @@ export default function App() {
           <button
             className="icon-button"
             aria-label="Sign out"
-            onClick={() => { setAdminToken(''); setAuthenticated(false) }}
+            onClick={() => { setAdminToken(''); setAuthenticated(true) }}
           >
             <LogOut size={16} />
           </button>
